@@ -12,8 +12,13 @@ repositories {
 }
 
 dependencies {
-    testImplementation(kotlin("test"))
     implementation(projects.common)
+
+    implementation(libs.spring.boot.starter.data.jpa)
+    runtimeOnly(libs.postgresql)
+
+    testImplementation(kotlin("test"))
+
 }
 
 kotlin {
