@@ -21,20 +21,20 @@ import java.time.Instant
         Index(name = "idx_users", columnList = "username")
     ]
 )
-class UserEntity (
+class UserEntity(
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     var id: UserId? = null,
     @Column(nullable = false, unique = true)
-    var email: String? = null,
+    var email: String,
     @Column(nullable = false, unique = true)
-    var username: String? = null,
+    var username: String,
     @Column(nullable = false)
     var hashedPassword: String,
     @Column(nullable = false)
     var hasVerifiedEmail: Boolean = false,
     @CreationTimestamp
-    var cratedAt: Instant = Instant.now(),
+    var createdAt: Instant = Instant.now(),
     @UpdateTimestamp
     var updatedAt: Instant = Instant.now(),
 )
